@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Dark</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Critical above-the-fold CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #0a0a0f;
+            color: #f0f0f5;
+            font-family: 'Rajdhani', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #1a1a24;
+            border-top-color: #00e6cc;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1.5rem;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .app {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .app.loaded {
+            opacity: 1;
+        }
+        
+        .error-banner {
+            background-color: #ff4757;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div id="error-banner" class="error-banner" style="display: none;"></div>
+    
+    <div id="loading" class="loading">
+        <div class="loading-spinner"></div>
+        <h2 style="font-family: 'Orbitron', sans-serif; margin-bottom: 0.5rem;">TASKFLOW DARK</h2>
+        <p style="color: #8a8a9e;">Loading your task manager...</p>
+    </div>
+    
+    <div id="app" class="app">
+        <!-- Auth gate will be rendered here -->
+    </div>
+    
+    <script type="module" src="app.js"></script>
+</body>
+</html>

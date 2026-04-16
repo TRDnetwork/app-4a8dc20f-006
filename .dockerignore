@@ -1,0 +1,16 @@
+node_modules
+npm-debug.log
+.env
+.env.local
+.env.development
+.env.test
+.git
+.gitignore
+README.md
+README-deploy.md
+tests/
+*.md
+dist/
+coverage/
+.DS_Store
+docker-compose.override.yml
